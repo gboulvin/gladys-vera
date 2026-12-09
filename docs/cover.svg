@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3a5b"/>
+      <stop offset="1" stop-color="#0f6f8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- Z-Wave style mesh: a hub in the middle, nodes around it -->
+  <g stroke="#7fd6e8" stroke-width="3" opacity="0.55" fill="none">
+    <line x1="400" y1="200" x2="170" y2="130"/>
+    <line x1="400" y1="200" x2="630" y2="130"/>
+    <line x1="400" y1="200" x2="150" y2="260"/>
+    <line x1="400" y1="200" x2="650" y2="260"/>
+    <line x1="170" y1="130" x2="150" y2="260"/>
+    <line x1="630" y1="130" x2="650" y2="260"/>
+  </g>
+  <g fill="#e6f7fb">
+    <circle cx="170" cy="130" r="22"/>
+    <circle cx="630" cy="130" r="22"/>
+    <circle cx="150" cy="260" r="22"/>
+    <circle cx="650" cy="260" r="22"/>
+  </g>
+  <g fill="#0b3a5b">
+    <circle cx="170" cy="130" r="9"/>
+    <circle cx="630" cy="130" r="9"/>
+    <circle cx="150" cy="260" r="9"/>
+    <circle cx="650" cy="260" r="9"/>
+  </g>
+  <!-- The hub -->
+  <rect x="320" y="150" width="160" height="100" rx="20" fill="#ffffff"/>
+  <rect x="340" y="170" width="120" height="14" rx="7" fill="#0f6f8f"/>
+  <circle cx="362" cy="218" r="8" fill="#2fbf71"/>
+  <circle cx="392" cy="218" r="8" fill="#f5b83d"/>
+  <circle cx="422" cy="218" r="8" fill="#0f6f8f"/>
+  <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M370 120 A45 45 0 0 1 430 120"/>
+    <path d="M350 98 A75 75 0 0 1 450 98"/>
+  </g>
+  <text x="400" y="378" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">Vera</text>
+  <text x="400" y="430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#bfeaf3">Z-Wave hub for Gladys Assistant</text>
+  <text x="400" y="480" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#7fd6e8">Local · lights · plugs · locks · sensors · scenes</text>
+</svg>

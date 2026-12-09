@@ -10,8 +10,16 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` was already at its latest version (0.16.1).
+- The template demo devices and the Open-Meteo example were removed.
+
 ### Added
 
-- First version of the Vera integration, created from the Gladys JavaScript template.
+- Vera hub support over the local Luup HTTP API: dimmers, switches and plugs (with power and energy), motion, door and window sensors, locks, thermostats, temperature, humidity and light sensors, battery levels, and hub scenes exposed as switches.
+- Scene triggers `sensor_tripped` and `lock_changed`, scene actions `run_scene` and `refresh`, and the `hub_status` dashboard widget.
+- Connection test button, hub temperature unit (Fahrenheit hubs are converted to Celsius) and refresh interval settings.
+- Manifest texts and documentation in English, French, German and Spanish.
 
 [Unreleased]: https://github.com/gboulvin/gladys-vera/commits/main

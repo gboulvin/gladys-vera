@@ -3,174 +3,376 @@
   "type": "device",
   "name": "Vera",
   "description": {
-    "en": "Vera Z-Wave hubs: lights, plugs, sensors, locks, thermostats, scenes",
-    "fr": "Intégration Vera pour Gladys Assistant.",
-    "de": "Vera-Integration für Gladys Assistant.",
-    "es": "Integración de Vera para Gladys Assistant."
+    "en": "Control your Vera Z-Wave hub: lights, plugs, sensors, locks, thermostats, scenes",
+    "fr": "Pilotez votre box Vera Z-Wave : lumières, prises, capteurs, serrures, thermostats",
+    "de": "Steuern Sie Ihren Vera-Z-Wave-Hub: Lichter, Steckdosen, Sensoren, Schlösser",
+    "es": "Controle su hub Vera Z-Wave: luces, enchufes, sensores, cerraduras, termostatos"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-vera:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-vera/main/cover.png",
   "categories": ["protocols"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the local address of your Vera hub. Nothing leaves your network: no account, no cloud.",
+        "fr": "Indiquez l'adresse locale de votre box Vera. Rien ne sort de votre réseau : ni compte, ni cloud.",
+        "de": "Geben Sie die lokale Adresse Ihres Vera-Hubs ein. Nichts verlässt Ihr Netzwerk: kein Konto, keine Cloud.",
+        "es": "Indique la dirección local de su hub Vera. Nada sale de su red: sin cuenta ni nube."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/vera/",
+          "label": {
+            "en": "Home Assistant Vera integration",
+            "fr": "Intégration Vera de Home Assistant",
+            "de": "Vera-Integration von Home Assistant",
+            "es": "Integración Vera de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Hub address",
+        "fr": "Adresse de la box",
+        "de": "Hub-Adresse",
+        "es": "Dirección del hub"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or hostname of the Vera hub on your network.",
+        "fr": "Adresse IP ou nom d'hôte de la box Vera sur votre réseau.",
+        "de": "IP-Adresse oder Hostname des Vera-Hubs in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre de host del hub Vera en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Port of the Vera HTTP API (3480 on every hub).",
+        "fr": "Port de l'API HTTP de la Vera (3480 sur toutes les box).",
+        "de": "Port der Vera-HTTP-API (3480 bei jedem Hub).",
+        "es": "Puerto de la API HTTP de Vera (3480 en todos los hubs)."
+      },
+      "required": false,
+      "default": 3480,
+      "min": 1,
+      "max": 65535
     },
     {
-      "key": "unit",
+      "key": "temperature_unit",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Hub temperature unit",
+        "fr": "Unité de température de la box",
+        "de": "Temperatureinheit des Hubs",
+        "es": "Unidad de temperatura del hub"
+      },
+      "description": {
+        "en": "The unit set in the Vera hub settings; values are converted to Celsius for Gladys.",
+        "fr": "L'unité réglée dans la box Vera ; les valeurs sont converties en Celsius pour Gladys.",
+        "de": "Die in den Vera-Einstellungen gewählte Einheit; die Werte werden für Gladys in Celsius umgerechnet.",
+        "es": "La unidad configurada en el hub Vera; los valores se convierten a Celsius para Gladys."
+      },
       "required": false,
       "default": "celsius",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "celsius",
+          "label": {
+            "en": "Celsius",
+            "fr": "Celsius",
+            "de": "Celsius",
+            "es": "Celsius"
+          }
+        },
+        {
+          "value": "fahrenheit",
+          "label": {
+            "en": "Fahrenheit",
+            "fr": "Fahrenheit",
+            "de": "Fahrenheit",
+            "es": "Fahrenheit"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the hub is read, in seconds (5 minimum).",
+        "fr": "Fréquence de lecture de la box, en secondes (5 minimum).",
+        "de": "Wie oft der Hub gelesen wird, in Sekunden (mindestens 5).",
+        "es": "Frecuencia de lectura del hub, en segundos (mínimo 5)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 30,
+      "min": 5,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection to the hub",
+        "fr": "Tester la connexion à la box",
+        "de": "Verbindung zum Hub testen",
+        "es": "Probar la conexión con el hub"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "sensor_tripped",
+      "label": {
+        "en": "Sensor tripped",
+        "fr": "Capteur déclenché",
+        "de": "Sensor ausgelöst",
+        "es": "Sensor activado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A motion, door or window sensor was tripped.",
+        "fr": "Un capteur de mouvement, de porte ou de fenêtre s'est déclenché.",
+        "de": "Ein Bewegungs-, Tür- oder Fenstersensor wurde ausgelöst.",
+        "es": "Un sensor de movimiento, puerta o ventana se activó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Sensor kind (motion or opening)",
+            "fr": "Type de capteur (motion ou opening)",
+            "de": "Sensortyp (motion oder opening)",
+            "es": "Tipo de sensor (motion u opening)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_changed",
+      "label": {
+        "en": "Lock changed",
+        "fr": "Serrure modifiée",
+        "de": "Schloss geändert",
+        "es": "Cerradura modificada"
+      },
+      "description": {
+        "en": "A lock was locked or unlocked.",
+        "fr": "Une serrure a été verrouillée ou déverrouillée.",
+        "de": "Ein Schloss wurde verriegelt oder entriegelt.",
+        "es": "Una cerradura se cerró o se abrió."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "locked",
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillée",
+                "de": "Verriegelt",
+                "es": "Cerrada"
+              }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillée",
+                "de": "Entriegelt",
+                "es": "Abierta"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Schlossname",
+            "es": "Nombre de la cerradura"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "run_scene",
+      "label": {
+        "en": "Run a Vera scene",
+        "fr": "Lancer une scène Vera",
+        "de": "Vera-Szene ausführen",
+        "es": "Ejecutar una escena Vera"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Run a scene defined on the Vera hub, by name or number.",
+        "fr": "Lance une scène définie sur la box Vera, par nom ou numéro.",
+        "de": "Führt eine im Vera-Hub definierte Szene aus, per Name oder Nummer.",
+        "es": "Ejecuta una escena definida en el hub Vera, por nombre o número."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "scene",
+          "type": "string",
+          "label": {
+            "en": "Scene name or number",
+            "fr": "Nom ou numéro de la scène",
+            "de": "Szenenname oder -nummer",
+            "es": "Nombre o número de la escena"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "scene_name",
+          "type": "string",
+          "label": {
+            "en": "Scene name",
+            "fr": "Nom de la scène",
+            "de": "Szenenname",
+            "es": "Nombre de la escena"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Refresh from the Vera hub",
+        "fr": "Rafraîchir depuis la box Vera",
+        "de": "Vom Vera-Hub aktualisieren",
+        "es": "Actualizar desde el hub Vera"
+      },
+      "description": {
+        "en": "Read the hub now and publish the new devices and states.",
+        "fr": "Lit la box maintenant et publie les nouveaux appareils et états.",
+        "de": "Liest den Hub jetzt und veröffentlicht neue Geräte und Zustände.",
+        "es": "Lee el hub ahora y publica los nuevos dispositivos y estados."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "device_count",
+          "type": "number",
+          "label": {
+            "en": "Number of devices",
+            "fr": "Nombre d'appareils",
+            "de": "Anzahl der Geräte",
+            "es": "Número de dispositivos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "hub_status",
+      "label": {
+        "en": "Vera hub",
+        "fr": "Box Vera",
+        "de": "Vera-Hub",
+        "es": "Hub Vera"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Hub connection, lights on, locks, tripped sensors and scene buttons.",
+        "fr": "Connexion, lumières allumées, serrures, capteurs déclenchés et boutons de scènes.",
+        "de": "Verbindung, Lichter an, Schlösser, ausgelöste Sensoren und Szenentasten.",
+        "es": "Conexión, luces encendidas, cerraduras, sensores activados y botones de escenas."
       },
       "icon": "activity",
       "action_timeout_seconds": 15
