@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Changed
 
 - The SDK `@gladysassistant/integration-sdk` was already at its latest version (0.16.1).
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 - Connection test button, hub temperature unit (Fahrenheit hubs are converted to Celsius) and refresh interval settings.
 - Manifest texts and documentation in English, French, German and Spanish.
 
-[Unreleased]: https://github.com/gboulvin/gladys-vera/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-vera/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-vera/releases/tag/v1.1.0

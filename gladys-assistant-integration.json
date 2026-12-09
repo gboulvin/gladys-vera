@@ -8,8 +8,8 @@
     "de": "Steuern Sie Ihren Vera-Z-Wave-Hub: Lichter, Steckdosen, Sensoren, Schlösser",
     "es": "Controle su hub Vera Z-Wave: luces, enchufes, sensores, cerraduras, termostatos"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-vera:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-vera:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-vera/main/cover.png",
   "categories": ["protocols"],
