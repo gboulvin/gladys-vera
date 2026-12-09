@@ -1,10 +1,10 @@
 # Vera
 
-Vera Z-Wave hubs: lights, plugs, sensors, locks, thermostats, scenes
+Control your Vera Z-Wave hub locally: lights, plugs, sensors, locks, thermostats, scenes.
 
 _Intégration Vera pour Gladys Assistant._
 
-An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
+An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the official JavaScript template.
 
 > Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-vera/issues).
 

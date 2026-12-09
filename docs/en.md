@@ -1,6 +1,6 @@
 # Vera
 
-Vera Z-Wave hubs: lights, plugs, sensors, locks, thermostats, scenes
+Control your Vera Z-Wave hub from Gladys: lights, plugs, sensors, locks, thermostats and scenes. Everything stays on your local network: no account, no cloud.
 
 ## Installation
 
@@ -10,11 +10,34 @@ Vera Z-Wave hubs: lights, plugs, sensors, locks, thermostats, scenes
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+- **Hub address**: the IP address or hostname of your Vera hub (give it a fixed address in your router).
+- **Port**: 3480 on every Vera hub.
+- **Hub temperature unit**: the unit set in the Vera settings. Gladys receives Celsius.
+- **Refresh interval**: how often the hub is read (30 s by default, 5 s minimum).
+
+Save, then use **Test the connection to the hub**. Open the integration's device list to add the devices found.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+| Vera device                         | In Gladys                                    |
+| ----------------------------------- | -------------------------------------------- |
+| Dimmer                              | Light: on/off, brightness, power             |
+| Switch / plug                       | Switch: on/off, power and energy if reported |
+| Motion, door or window sensor       | Motion or opening sensor                     |
+| Lock                                | Lock (locked = 1)                            |
+| Thermostat                          | Temperature and target temperature           |
+| Temperature, humidity, light sensor | Matching sensor                              |
+| Scene                               | Switch: turning it on runs the scene         |
+
+The battery level is added when the hub reports it. The hub is read periodically; commands apply immediately.
+
+## Scenes and dashboards
+
+**Triggers**: _Sensor tripped_ (motion, door or window sensor, filter by device) and _Lock changed_ (filter by device and new state).
+
+**Actions**: _Run a Vera scene_ (by name or number) and _Refresh from the Vera hub_.
+
+**Widget**: _Vera hub_ shows the connection, the lights on, the locked locks, the tripped sensors and a button for the first scenes.
 
 ## Help
 
